@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, MapPin, MessageCircle } from 'lucide-react';
-import ImageCurtainReveal from '../components/ImageCurtainReveal';
 import LightboxModal from '../components/LightboxModal';
 import OptimizedImage from '../components/OptimizedImage';
 import { ErrorState, LoadingState } from '../components/StateFeedback';
@@ -51,7 +50,6 @@ export default function ProjectDetailPage() {
     return allProjects[(idx + 1) % allProjects.length];
   }, [allProjects, project]);
 
-  // Combine cover + gallery for seamless Lightbox browsing
   const lightboxImages = useMemo(() => {
     if (!project) return [];
     const items = [];
@@ -113,10 +111,13 @@ export default function ProjectDetailPage() {
     <article className="pb-24">
       {/* Header & Metadata */}
       <header className="mx-auto max-w-5xl px-5 sm:px-8 pt-12 sm:pt-20 pb-12 text-center">
-        <div className="flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.26em] text-[#8A867D]">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center justify-center gap-3 font-mono-label text-[var(--ws-text-muted)]"
+        >
           <Link
             to="/portfolio"
-            className="inline-flex items-center gap-1.5 hover:text-[#1C1D1B] transition-colors"
+            className="inline-flex items-center min-h-[44px] gap-1.5 hover:text-[var(--ws-ink)] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Portfolio</span>
@@ -124,33 +125,33 @@ export default function ProjectDetailPage() {
           <span aria-hidden="true">/</span>
           <Link
             to={`/portfolio?category=${encodeURIComponent(project.category)}`}
-            className="hover:text-[#1C1D1B] transition-colors"
+            className="inline-flex items-center min-h-[44px] hover:text-[var(--ws-ink)] transition-colors"
           >
             {project.category}
           </Link>
-        </div>
+        </nav>
 
-        <h1 className="mt-6 font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1C1D1B] leading-[1.1]">
+        <h1 className="mt-4 font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[var(--ws-ink)] leading-[1.08]">
           {project.title}
         </h1>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#5C5A54]">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-label text-[var(--ws-text-muted)]">
           {project.location && (
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#8A867D]" />
+              <MapPin className="h-3.5 w-3.5" />
               <span>{project.location}</span>
             </span>
           )}
           {formattedDate && (
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#8A867D]" />
+              <Calendar className="h-3.5 w-3.5" />
               <span>{formattedDate}</span>
             </span>
           )}
         </div>
 
         {project.description && (
-          <p className="mt-7 max-w-2xl mx-auto text-sm sm:text-base text-[#5C5A54] font-light leading-relaxed">
+          <p className="mt-7 max-w-[65ch] mx-auto text-base text-[var(--ws-text-muted)] leading-relaxed">
             {project.description}
           </p>
         )}
@@ -159,16 +160,14 @@ export default function ProjectDetailPage() {
       {/* Cover Photograph (preserves original proportions) */}
       {project.coverImage && (
         <section className="mx-auto max-w-6xl px-5 sm:px-8 mb-14 sm:mb-20">
-          <ImageCurtainReveal>
-            <OptimizedImage
-              src={project.coverImage}
-              alt={project.coverAlt}
-              priority
-              sizes="(max-width: 1280px) 100vw, 1152px"
-              className="h-auto w-full object-contain"
-              onClick={() => setLightboxIndex(0)}
-            />
-          </ImageCurtainReveal>
+          <OptimizedImage
+            src={project.coverImage}
+            alt={project.coverAlt}
+            priority
+            sizes="(max-width: 1280px) 100vw, 1152px"
+            className="h-auto w-full object-contain"
+            onClick={() => setLightboxIndex(0)}
+          />
         </section>
       )}
 
@@ -184,31 +183,28 @@ export default function ProjectDetailPage() {
               const isWide = item.span === 'wide';
 
               return (
-                <ImageCurtainReveal
+                <figure
                   key={`${item.image}-${idx}`}
-                  delay={(idx % 2) * 0.08}
-                  className={isWide ? 'md:col-span-2' : 'md:col-span-1'}
+                  className={isWide ? 'md:col-span-2 group' : 'md:col-span-1 group'}
                 >
-                  <figure>
-                    <OptimizedImage
-                      src={item.image}
-                      alt={item.alt}
-                      hoverZoom
-                      sizes={
-                        isWide
-                          ? '(max-width: 1280px) 100vw, 1152px'
-                          : '(max-width: 768px) 100vw, 560px'
-                      }
-                      className="h-auto w-full object-cover"
-                      onClick={() => setLightboxIndex(lightboxTargetIdx)}
-                    />
-                    {item.caption && (
-                      <figcaption className="mt-2.5 text-xs text-[#8A867D] font-light">
-                        {item.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                </ImageCurtainReveal>
+                  <OptimizedImage
+                    src={item.image}
+                    alt={item.alt}
+                    hoverZoom
+                    sizes={
+                      isWide
+                        ? '(max-width: 1280px) 100vw, 1152px'
+                        : '(max-width: 768px) 100vw, 560px'
+                    }
+                    className="h-auto w-full object-cover"
+                    onClick={() => setLightboxIndex(lightboxTargetIdx)}
+                  />
+                  {item.caption && (
+                    <figcaption className="mt-3 text-sm text-[var(--ws-text-muted)]">
+                      {item.caption}
+                    </figcaption>
+                  )}
+                </figure>
               );
             })}
           </div>
@@ -220,7 +216,7 @@ export default function ProjectDetailPage() {
                 onClick={() =>
                   setVisibleCount((prev) => prev + BATCH_INCREMENT)
                 }
-                className="px-8 py-3.5 border border-[#1C1D1B] text-xs uppercase tracking-[0.22em] text-[#1C1D1B] hover:bg-[#1C1D1B] hover:text-[#FAF8F4] transition-colors cursor-pointer"
+                className="min-h-[44px] px-8 bg-[var(--ws-paper-raised)] border border-[var(--ws-edge)] text-xs font-medium uppercase tracking-[0.16em] text-[var(--ws-ink)] hover:border-[var(--ws-ink)] transition-colors cursor-pointer tabular-nums-data"
               >
                 Load More Photographs (
                 {project.gallery.length - visibleCount} remaining)
@@ -230,16 +226,17 @@ export default function ProjectDetailPage() {
         </section>
       )}
 
-      {/* WhatsApp Enquiry CTA */}
+      {/* WhatsApp Enquiry CTA (Paper-Deep Architectural Seam) */}
       <section className="mx-auto max-w-4xl px-5 sm:px-8 mt-20 sm:mt-28">
-        <div className="bg-[#F4F0E8] border border-[#E6E1D7] px-6 sm:px-12 py-12 sm:py-14 text-center">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#8A867D]">
-            Commission & Availability
-          </p>
-          <h2 className="mt-3 font-serif-editorial text-3xl sm:text-4xl text-[#1C1D1B]">
+        <div className="bg-[var(--ws-paper-deep)] border border-[var(--ws-rule)] px-6 sm:px-12 py-12 sm:py-14 text-center">
+          <div
+            className="mx-auto mb-6 h-[2px] w-10 bg-[var(--ws-kinpaku)]"
+            aria-hidden="true"
+          />
+          <h2 className="font-serif-editorial text-3xl sm:text-4xl text-[var(--ws-ink)]">
             Inspired by this story?
           </h2>
-          <p className="mt-3 text-sm text-[#5C5A54] max-w-lg mx-auto font-light leading-relaxed">
+          <p className="mt-3 text-base text-[var(--ws-text-muted)] max-w-[54ch] mx-auto leading-relaxed">
             Share your celebration dates and location directly with our studio on
             WhatsApp for tailored collections and availability.
           </p>
@@ -248,7 +245,7 @@ export default function ProjectDetailPage() {
               href={whatsappEnquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#2F3E34] text-[#FAF8F4] text-xs uppercase tracking-[0.22em] hover:bg-[#232F27] transition-colors"
+              className="inline-flex items-center min-h-[48px] gap-3 px-8 bg-[var(--ws-ink)] text-[var(--ws-paper-raised)] text-xs font-medium uppercase tracking-[0.16em] hover:bg-[var(--ws-text)] transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Enquire About Similar Shoot on WhatsApp</span>
@@ -259,26 +256,26 @@ export default function ProjectDetailPage() {
 
       {/* Next Project Navigation */}
       {nextProject && (
-        <section className="mx-auto max-w-6xl px-5 sm:px-8 mt-20 pt-12 border-t border-[#E6E1D7] flex items-center justify-between gap-4">
+        <section className="mx-auto max-w-6xl px-5 sm:px-8 mt-20 pt-12 border-t border-[var(--ws-rule)] flex items-center justify-between gap-4">
           <Link
             to="/portfolio"
-            className="text-xs uppercase tracking-[0.22em] text-[#5C5A54] hover:text-[#1C1D1B] transition-colors"
+            className="inline-flex items-center min-h-[44px] font-mono-label text-[var(--ws-text-muted)] hover:text-[var(--ws-ink)] transition-colors"
           >
             All Stories
           </Link>
           <Link
             to={`/portfolio/${encodeURIComponent(nextProject.slug)}`}
-            className="group inline-flex items-center gap-3 text-right"
+            className="group inline-flex items-center min-h-[44px] gap-3 text-right"
           >
             <div>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#8A867D]">
+              <p className="font-mono-label text-[var(--ws-text-muted)]">
                 Next Story
               </p>
-              <p className="font-serif-editorial text-xl sm:text-2xl text-[#1C1D1B] group-hover:text-[#2F3E34] transition-colors">
+              <p className="font-serif-editorial text-xl sm:text-2xl text-[var(--ws-ink)] group-hover:text-[var(--ws-patina-ink)] transition-colors">
                 {nextProject.title}
               </p>
             </div>
-            <ArrowRight className="h-4 w-4 text-[#5C5A54] group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="h-4 w-4 text-[var(--ws-text-muted)] group-hover:translate-x-1 transition-transform" />
           </Link>
         </section>
       )}

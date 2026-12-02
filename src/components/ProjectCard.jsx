@@ -7,7 +7,7 @@ export default function ProjectCard({ project, aspectClass = 'aspect-[4/5]' }) {
     <article className="group">
       <Link
         to={`/portfolio/${encodeURIComponent(project.slug)}`}
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F3E34]"
+        className="block"
       >
         <OptimizedImage
           src={project.coverImage}
@@ -19,8 +19,8 @@ export default function ProjectCard({ project, aspectClass = 'aspect-[4/5]' }) {
         />
 
         <div className="mt-4 flex items-start justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#8A867D]">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2 font-mono-label text-[var(--ws-text-muted)]">
               <span>{project.category}</span>
               {project.location && (
                 <>
@@ -29,16 +29,16 @@ export default function ProjectCard({ project, aspectClass = 'aspect-[4/5]' }) {
                 </>
               )}
             </div>
-            <h3 className="mt-1.5 font-serif-editorial text-2xl sm:text-[26px] text-[#1C1D1B] leading-snug group-hover:text-[#2F3E34] transition-colors">
+            <h3 className="mt-1.5 font-serif-editorial text-2xl sm:text-[28px] text-[var(--ws-ink)] leading-snug group-hover:text-[var(--ws-patina-ink)] transition-colors">
               {project.title}
             </h3>
           </div>
 
           <span
             aria-hidden="true"
-            className="mt-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E6E1D7] text-[#5C5A54] transition-all duration-300 group-hover:border-[#2F3E34] group-hover:bg-[#2F3E34] group-hover:text-[#FAF8F4]"
+            className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--ws-rule)] bg-[var(--ws-paper-raised)] text-[var(--ws-ink)] transition-colors duration-200 group-hover:border-[var(--ws-ink)] group-hover:bg-[var(--ws-ink)] group-hover:text-[var(--ws-paper-raised)]"
           >
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
       </Link>

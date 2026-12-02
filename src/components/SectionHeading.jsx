@@ -1,5 +1,4 @@
 export default function SectionHeading({
-  eyebrow,
   title,
   description,
   align = 'left',
@@ -8,19 +7,14 @@ export default function SectionHeading({
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
 
   return (
-    <div className={`max-w-2xl ${alignClass} ${className}`}>
-      {eyebrow && (
-        <p className="text-[11px] uppercase tracking-[0.28em] text-[#8A867D] font-medium mb-3">
-          {eyebrow}
-        </p>
-      )}
+    <div className={`max-w-[65ch] ${alignClass} ${className}`}>
       {title && (
-        <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1C1D1B] leading-[1.12]">
+        <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-normal text-[var(--ws-ink)] leading-[1.12]">
           {title}
         </h2>
       )}
       {description && (
-        <p className="mt-4 text-sm sm:text-base text-[#5C5A54] leading-relaxed font-light">
+        <p className="mt-4 text-base text-[var(--ws-text-muted)] leading-relaxed">
           {description}
         </p>
       )}

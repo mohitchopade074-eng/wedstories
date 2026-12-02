@@ -21,7 +21,7 @@ export default function OptimizedImage({
   if (!resolvedSrc || errored) {
     return (
       <div
-        className={`relative overflow-hidden bg-[#ECE7DD] flex items-center justify-center text-[#8A867D] text-xs tracking-widest uppercase ${aspectClass} ${wrapperClassName}`}
+        className={`relative overflow-hidden bg-[var(--ws-paper-deep)] border border-[var(--ws-rule)] flex items-center justify-center font-mono-label text-[var(--ws-vermilion)] ${aspectClass} ${wrapperClassName}`}
         role="img"
         aria-label={alt || 'Photograph unavailable'}
       >
@@ -32,7 +32,7 @@ export default function OptimizedImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#ECE7DD] ${aspectClass} ${wrapperClassName} ${
+      className={`relative overflow-hidden bg-[var(--ws-gray)] ${aspectClass} ${wrapperClassName} ${
         onClick ? 'cursor-zoom-in' : ''
       }`}
       onClick={onClick}
@@ -40,7 +40,7 @@ export default function OptimizedImage({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#EAE4D9] animate-pulse"
+          className="absolute inset-0 bg-[var(--ws-paper-deep)] animate-pulse"
         />
       )}
       <img
@@ -53,7 +53,7 @@ export default function OptimizedImage({
         fetchPriority={priority ? 'high' : 'auto'}
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
-        className={`block w-full transition-all duration-700 ease-out ${
+        className={`block w-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${hoverZoom ? 'group-hover:scale-[1.03]' : ''} ${className}`}
       />

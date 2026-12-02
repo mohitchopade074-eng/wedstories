@@ -8,7 +8,8 @@
     "cms": "npx decap-server",
     "build": "node scripts/generate-sitemap.js && vite build",
     "preview": "vite preview",
-    "sitemap": "node scripts/generate-sitemap.js"
+    "sitemap": "node scripts/generate-sitemap.js",
+    "design:detect": "npx impeccable detect src/"
   },
   "dependencies": {
     "framer-motion": "^12.4.7",

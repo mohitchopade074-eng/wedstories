@@ -17,81 +17,69 @@ export default function Footer() {
   });
 
   return (
-    <footer className="bg-[#F4F0E8] border-t border-[#E6E1D7] text-[#1C1D1B]">
+    <footer className="bg-[var(--ws-paper-deep)] border-t border-[var(--ws-rule)] text-[var(--ws-text)]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Brand Column with Exact Logo */}
           <div className="md:col-span-5 space-y-5">
             <Link to="/" className="inline-block">
-              <img
-                src="/images/logo.jpg"
-                alt={site?.brandName || 'WedStories Wedding Albums'}
-                className="h-20 w-auto object-contain"
-              />
+              <span className="inline-flex items-center justify-center border border-[var(--ws-rule)] bg-[var(--ws-paper-raised)] p-1">
+                <img
+                  src="/images/logo.jpg"
+                  alt={site?.brandName || 'WedStories Wedding Albums'}
+                  className="h-20 w-auto object-contain"
+                />
+              </span>
             </Link>
-            <p className="text-sm text-[#5C5A54] leading-relaxed max-w-sm font-light">
+            <div className="h-[2px] w-8 bg-[var(--ws-kinpaku)]" aria-hidden="true" />
+            <p className="text-base text-[var(--ws-text-muted)] leading-relaxed max-w-[46ch]">
               {site?.footerNote || site?.tagline}
             </p>
             {site?.contact?.location && (
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A867D]">
+              <p className="font-mono-label text-[var(--ws-text-muted)]">
                 {site.contact.location}
               </p>
             )}
           </div>
 
           {/* Navigation Column */}
-          <div className="md:col-span-3 space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A867D]">
+          <div className="md:col-span-3 space-y-3">
+            <h2 className="font-mono-label text-[var(--ws-text-muted)]">
               Explore
-            </p>
-            <ul className="space-y-3 text-sm text-[#1C1D1B]">
-              <li>
-                <Link to="/" className="hover:text-[#5C5A54] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/portfolio"
-                  className="hover:text-[#5C5A54] transition-colors"
-                >
-                  Portfolio
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/portfolio?category=Wedding"
-                  className="hover:text-[#5C5A54] transition-colors"
-                >
-                  Weddings
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-[#5C5A54] transition-colors">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-[#5C5A54] transition-colors">
-                  Contact
-                </Link>
-              </li>
+            </h2>
+            <ul className="space-y-1 text-base text-[var(--ws-ink)]">
+              {[
+                { label: 'Home', to: '/' },
+                { label: 'Portfolio', to: '/portfolio' },
+                { label: 'Weddings', to: '/portfolio?category=Wedding' },
+                { label: 'About', to: '/about' },
+                { label: 'Contact', to: '/contact' }
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className="inline-flex items-center min-h-[40px] hover:text-[var(--ws-patina-ink)] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Direct Enquiries Column */}
-          <div className="md:col-span-4 space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A867D]">
+          <div className="md:col-span-4 space-y-3">
+            <h2 className="font-mono-label text-[var(--ws-text-muted)]">
               Enquiries
-            </p>
-            <div className="space-y-3 text-sm">
+            </h2>
+            <div className="space-y-1 text-base">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-[#1C1D1B] hover:text-[#2F3E34] transition-colors"
+                className="flex items-center min-h-[44px] gap-3 text-[var(--ws-ink)] hover:text-[var(--ws-patina-ink)] transition-colors"
               >
-                <MessageCircle className="h-4 w-4 text-[#5C5A54]" />
+                <MessageCircle className="h-4 w-4 text-[var(--ws-text-muted)] shrink-0" />
                 <span>WhatsApp Studio</span>
               </a>
               {site?.contact?.instagramUrl && (
@@ -99,18 +87,18 @@ export default function Footer() {
                   href={site.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-[#1C1D1B] hover:text-[#2F3E34] transition-colors"
+                  className="flex items-center min-h-[44px] gap-3 text-[var(--ws-ink)] hover:text-[var(--ws-patina-ink)] transition-colors"
                 >
-                  <Instagram className="h-4 w-4 text-[#5C5A54]" />
+                  <Instagram className="h-4 w-4 text-[var(--ws-text-muted)] shrink-0" />
                   <span>{site?.contact?.instagramHandle || 'Instagram'}</span>
                 </a>
               )}
               {site?.contact?.email && (
                 <a
                   href={mailtoUrl}
-                  className="flex items-center gap-3 text-[#1C1D1B] hover:text-[#2F3E34] transition-colors break-all"
+                  className="flex items-center min-h-[44px] gap-3 text-[var(--ws-ink)] hover:text-[var(--ws-patina-ink)] transition-colors break-all"
                 >
-                  <Mail className="h-4 w-4 text-[#5C5A54] shrink-0" />
+                  <Mail className="h-4 w-4 text-[var(--ws-text-muted)] shrink-0" />
                   <span>{site.contact.email}</span>
                 </a>
               )}
@@ -118,13 +106,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-[#E2DDD2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8A867D]">
-          <p>
+        <div className="mt-14 pt-8 border-t border-[var(--ws-rule)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="font-mono-label text-[var(--ws-text-muted)]">
             © {currentYear} {site?.brandName || 'WedStories'}. All rights reserved.
           </p>
           <a
             href="/admin/"
-            className="uppercase tracking-[0.2em] text-[10px] hover:text-[#1C1D1B] transition-colors"
+            className="inline-flex items-center min-h-[44px] font-mono-label text-[var(--ws-text-muted)] hover:text-[var(--ws-ink)] transition-colors"
           >
             Studio CMS
           </a>

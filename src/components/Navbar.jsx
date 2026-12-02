@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { getSiteSettings } from '../utils/contentLoader';
 import { buildWhatsAppUrl } from '../utils/contactLinks';
@@ -15,6 +15,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const location = useLocation();
   const site = getSiteSettings();
 
@@ -28,7 +29,7 @@ export default function Navbar() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -49,30 +50,32 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
+      className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E6E1D7]'
-          : 'bg-[#FAF8F4]/90 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-[var(--ws-paper-raised)]/95 backdrop-blur-md border-[var(--ws-rule)]'
+          : 'bg-[var(--ws-paper)]/95 backdrop-blur-sm border-[var(--ws-rule)]'
       }`}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-6">
-        {/* Exact Existing Brand Logo (original aspect ratio preserved) */}
+        {/* Exact Existing Brand Logo (original aspect ratio preserved inside crisp paper mat) */}
         <Link
           to="/"
-          className="inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F3E34]"
+          className="inline-flex items-center min-h-[44px] py-1"
           aria-label={`${site?.brandName || 'WedStories'} — Go to home page`}
         >
-          <img
-            src="/images/logo.jpg"
-            alt={site?.brandName || 'WedStories Wedding Albums'}
-            className="h-14 w-auto object-contain"
-          />
+          <span className="inline-flex items-center justify-center border border-[var(--ws-rule)] bg-[var(--ws-paper-raised)] p-0.5">
+            <img
+              src="/images/logo.jpg"
+              alt={site?.brandName || 'WedStories Wedding Albums'}
+              className="h-12 sm:h-14 w-auto object-contain"
+            />
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-10"
+          className="hidden md:flex items-center gap-8"
         >
           {NAV_LINKS.map((item) => (
             <NavLink
@@ -80,38 +83,48 @@ export default function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `text-xs uppercase tracking-[0.22em] transition-colors pb-1 border-b ${
+                `relative inline-flex items-center min-h-[44px] px-1 text-sm tracking-[0.04em] transition-colors ${
                   isActive
-                    ? 'text-[#1C1D1B] border-[#1C1D1B] font-medium'
-                    : 'text-[#5C5A54] border-transparent hover:text-[#1C1D1B]'
+                    ? 'text-[var(--ws-ink)] font-medium'
+                    : 'text-[var(--ws-text-muted)] hover:text-[var(--ws-ink)]'
                 }`
               }
             >
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-1.5 inset-x-1 h-[2px] bg-[var(--ws-ink)]"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        {/* Desktop Enquire Action */}
+        {/* Desktop Primary Action */}
         <div className="hidden md:flex items-center">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-5 py-2.5 border border-[#1C1D1B] text-[11px] uppercase tracking-[0.22em] text-[#1C1D1B] hover:bg-[#1C1D1B] hover:text-[#FAF8F4] transition-colors duration-300"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 bg-[var(--ws-ink)] text-[var(--ws-paper-raised)] text-xs font-medium uppercase tracking-[0.14em] hover:bg-[var(--ws-text)] transition-colors"
           >
             Enquire
           </a>
         </div>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Menu Toggle (44x44 touch target) */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center text-[#1C1D1B] cursor-pointer"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center border border-[var(--ws-rule)] bg-[var(--ws-paper-raised)] text-[var(--ws-ink)] cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -122,32 +135,37 @@ export default function Navbar() {
         {mobileOpen && (
           <motion.div
             id="mobile-navigation"
-            initial={{ opacity: 0, y: -8 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden fixed inset-x-0 top-20 bottom-0 z-40 bg-[#FAF8F4] border-t border-[#E6E1D7] px-6 py-10 flex flex-col justify-between"
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden fixed inset-x-0 top-20 bottom-0 z-40 bg-[var(--ws-paper)] border-t border-[var(--ws-rule)] px-6 py-8 flex flex-col justify-between overflow-y-auto"
           >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-6">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
               {NAV_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `font-serif-editorial text-3xl transition-colors ${
-                      isActive ? 'text-[#1C1D1B]' : 'text-[#5C5A54]'
+                    `min-h-[48px] flex items-center justify-between border-b border-[var(--ws-rule)] font-serif-editorial text-3xl transition-colors ${
+                      isActive ? 'text-[var(--ws-ink)]' : 'text-[var(--ws-text-muted)]'
                     }`
                   }
                 >
-                  {item.label}
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive && <span className="ws-led-dot" aria-hidden="true" />}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </nav>
 
-            <div className="pt-8 border-t border-[#E6E1D7] space-y-4">
+            <div className="pt-8 space-y-4">
               {site?.contact?.location && (
-                <p className="text-xs uppercase tracking-[0.22em] text-[#8A867D]">
+                <p className="font-mono-label text-[var(--ws-text-muted)]">
                   {site.contact.location}
                 </p>
               )}
@@ -155,7 +173,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center px-6 py-3.5 bg-[#1C1D1B] text-[#FAF8F4] text-xs uppercase tracking-[0.22em]"
+                className="w-full min-h-[48px] inline-flex items-center justify-center px-6 bg-[var(--ws-ink)] text-[var(--ws-paper-raised)] text-xs font-medium uppercase tracking-[0.16em]"
               >
                 Enquire on WhatsApp
               </a>

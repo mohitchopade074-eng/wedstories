@@ -1,25 +1,17 @@
 # Decap CMS Configuration for WedStories Photography Portfolio
 # ---------------------------------------------------------------------------
-# IMPORTANT:
-# 1. Replace `repo` below with your GitHub username/repository, e.g.:
-#      repo: your-username/wedstories-portfolio
-# 2. Set `site_url` and `base_url` to your deployed Vercel or custom domain URL.
-# 3. Configure GitHub OAuth credentials (OAUTH_CLIENT_ID & OAUTH_CLIENT_SECRET)
-#    in Vercel Environment Variables so /api/auth and /api/callback work securely.
-# 4. For local development without GitHub auth, uncomment `local_backend: true`
-#    and run `npx decap-server` alongside `npm run dev`.
+# Authenticated Proxy Backend:
+# - Users sign in ONLY with the Studio Username & Password at /admin/.
+# - No "Login with GitHub" button is shown to the photographer.
+# - Locally (`npm run dev`), /api/cms reads/writes local files directly.
+# - On Vercel, /api/cms verifies the signed session cookie and commits to
+#   GitHub using server-side GITHUB_TOKEN & GITHUB_REPO environment variables.
 # ---------------------------------------------------------------------------
 
 backend:
-  name: github
-  repo: harshalbhoiphotography/wedstories
+  name: proxy
+  proxy_url: /api/cms
   branch: main
-  base_url: https://wedstories.vercel.app
-  auth_endpoint: api/auth
-
-# Automatically used only on localhost / 127.0.0.1 when running `npm run cms` (`npx decap-server`).
-# In production on Vercel, Decap CMS ignores local_backend and uses GitHub OAuth above.
-local_backend: true
 
 site_url: https://wedstories.vercel.app
 display_url: https://wedstories.vercel.app

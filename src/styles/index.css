@@ -2,27 +2,89 @@
 
 @layer base {
   :root {
-    --bg-canvas: #FAF8F4;
-    --bg-surface: #F4F0E8;
-    --bg-pure: #FFFFFF;
-    --ink-primary: #1C1D1B;
-    --ink-secondary: #5C5A54;
-    --ink-muted: #8A867D;
-    --accent-olive: #2F3E34;
-    --accent-gold: #9A7B4F;
-    --border-hairline: #E6E1D7;
+    /* Impeccable "Paper and Instruments" Color Tokens */
+    --ws-paper: oklch(97.8% 0 0);
+    --ws-paper-raised: oklch(99.5% 0 0);
+    --ws-paper-deep: oklch(94.5% 0 0);
+    --ws-gray: oklch(91% 0 0);
+    --ws-gray-2: oklch(86% 0 0);
+
+    --ws-ink: oklch(13% 0 0);
+    --ws-text: oklch(22% 0 0);
+    --ws-text-muted: oklch(43% 0 0);
+
+    --ws-rule: oklch(13% 0 0 / 0.1);
+    --ws-edge: oklch(13% 0 0 / 0.36);
+
+    /* Jewelry & Semantic Accents */
+    --ws-kinpaku: oklch(84% 0.19 80.46);
+    --ws-kinpaku-rich: oklch(77% 0.13 82);
+    --ws-patina-deep: oklch(44% 0.08 188);
+    --ws-patina-ink: oklch(35% 0.08 188);
+    --ws-vermilion: oklch(50% 0.16 30);
+
+    /* Instrument Depth & Focus */
+    --ws-cap-lift: inset 0 1px 0 oklch(100% 0 0 / 0.9),
+      0 1px 0 oklch(13% 0 0 / 0.12),
+      0 2px 4px oklch(13% 0 0 / 0.06);
+    --ws-track-recess: inset 0 1px 2px oklch(13% 0 0 / 0.12),
+      inset 0 -1px 0 oklch(100% 0 0 / 0.7);
+    --ws-led-glow: 0 0 0 1px oklch(13% 0 0 / 0.12),
+      0 0 5px oklch(84% 0.19 80 / 0.65);
+
+    /* Typography Stacks */
+    --ws-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --ws-font-sans: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --ws-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-canvas);
-    color: var(--ink-primary);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--ws-paper);
+    color: var(--ws-text);
+    font-family: var(--ws-font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    caret-color: var(--ws-patina-deep);
   }
 
-  h1, h2, h3, h4, .font-serif-editorial {
-    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    letter-spacing: -0.015em;
+  body {
+    background-color: var(--ws-paper);
+    color: var(--ws-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif-editorial {
+    font-family: var(--ws-font-display);
+    color: var(--ws-ink);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.28em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Browser Surface Polishing (Craft Floor) */
+  ::selection {
+    background-color: var(--ws-ink);
+    color: var(--ws-paper-raised);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ws-patina-deep);
+    outline-offset: 2px;
   }
 
   img {
@@ -31,17 +93,60 @@
   }
 }
 
-/* Subtle editorial scrollbar */
+/* Mono metadata helper (The Mono Means Machine Rule: >=11px, tabular numerals) */
+.font-mono-label {
+  font-family: var(--ws-font-mono);
+  font-size: 0.6875rem; /* 11px floor */
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums-data {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Impeccable Instrument Surfaces */
+.ws-track {
+  background-color: var(--ws-paper-deep);
+  box-shadow: var(--ws-track-recess);
+  border: 1px solid var(--ws-rule);
+}
+
+.ws-cap-raised {
+  background-color: var(--ws-paper-raised);
+  box-shadow: var(--ws-cap-lift);
+}
+
+.ws-led-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--ws-kinpaku);
+  box-shadow: var(--ws-led-glow);
+}
+
+/* Subtle Paper Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #FAF8F4;
+  background: var(--ws-paper);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #D6CFC3;
+  background: var(--ws-gray-2);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8AF9F;
+  background: var(--ws-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

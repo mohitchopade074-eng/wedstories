@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { resolveImageUrl } from '../utils/imageUrl';
 
 export default function LightboxModal({ images, activeIndex, onClose, onNavigate }) {
+  const prefersReducedMotion = useReducedMotion();
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < images.length;
   const current = isOpen ? images[activeIndex] : null;
 
@@ -29,18 +30,18 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
     <AnimatePresence>
       {isOpen && current && (
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#141513]/95 backdrop-blur-sm text-[#FAF8F4]"
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--ws-ink)]/95 backdrop-blur-sm text-[var(--ws-paper-raised)]"
           role="dialog"
           aria-modal="true"
           aria-label="Gallery photograph viewer"
         >
           {/* Top bar */}
           <div className="flex items-center justify-between px-4 sm:px-8 py-4">
-            <span className="text-xs tracking-[0.24em] uppercase text-[#C9C3B8]">
+            <span className="font-mono-label text-[var(--ws-paper-deep)]">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(images.length).padStart(2, '0')}
             </span>
@@ -48,7 +49,7 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
               type="button"
               onClick={onClose}
               aria-label="Close lightbox"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#FAF8F4] hover:bg-white/10 transition-colors cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-[var(--ws-paper-raised)] hover:bg-white/15 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -67,7 +68,7 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
                   onNavigate((activeIndex - 1 + images.length) % images.length);
                 }}
                 aria-label="Previous photograph"
-                className="hidden sm:inline-flex absolute left-4 lg:left-8 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/30 text-[#FAF8F4] hover:bg-white/15 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex absolute left-4 lg:left-8 h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 text-[var(--ws-paper-raised)] hover:bg-white/20 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -75,9 +76,9 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
 
             <motion.img
               key={current.image}
-              initial={{ opacity: 0.4, scale: 0.985 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.5, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               src={resolveImageUrl(current.image)}
               alt={current.alt}
               onClick={(e) => e.stopPropagation()}
@@ -92,7 +93,7 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
                   onNavigate((activeIndex + 1) % images.length);
                 }}
                 aria-label="Next photograph"
-                className="hidden sm:inline-flex absolute right-4 lg:right-8 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/30 text-[#FAF8F4] hover:bg-white/15 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex absolute right-4 lg:right-8 h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 text-[var(--ws-paper-raised)] hover:bg-white/20 transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -101,18 +102,18 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
 
           {/* Bottom caption & mobile controls */}
           <div className="px-4 sm:px-8 pb-5 flex items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-[#D6D0C5] font-light truncate">
+            <p className="text-sm text-[var(--ws-paper-deep)] truncate">
               {current.caption || current.alt}
             </p>
             {images.length > 1 && (
-              <div className="flex sm:hidden items-center gap-2 shrink-0">
+              <div className="flex sm:hidden items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() =>
                     onNavigate((activeIndex - 1 + images.length) % images.length)
                   }
                   aria-label="Previous photograph"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -120,7 +121,7 @@ export default function LightboxModal({ images, activeIndex, onClose, onNavigate
                   type="button"
                   onClick={() => onNavigate((activeIndex + 1) % images.length)}
                   aria-label="Next photograph"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>

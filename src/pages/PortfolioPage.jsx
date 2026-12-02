@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import ImageCurtainReveal from '../components/ImageCurtainReveal';
+import { motion, useReducedMotion } from 'framer-motion';
 import ProjectCard from '../components/ProjectCard';
-import SectionHeading from '../components/SectionHeading';
 import { ErrorState, LoadingState } from '../components/StateFeedback';
 import {
   getAllProjects,
@@ -63,52 +61,61 @@ export default function PortfolioPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#E6E1D7]">
-        <SectionHeading
-          eyebrow="Curated Archive"
-          title="Portfolio"
-          description="Explore weddings, vibrant Haldi rituals, baby showers, editorial model shoots, and relaxed casual stories."
-        />
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[var(--ws-rule)]">
+        <div className="max-w-[65ch]">
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[var(--ws-ink)] leading-[1.08]">
+            Portfolio
+          </h1>
+          <p className="mt-4 text-base text-[var(--ws-text-muted)] leading-relaxed">
+            Explore weddings, vibrant Haldi rituals, baby showers, editorial model
+            shoots, and relaxed casual stories.
+          </p>
+        </div>
 
-        <p className="text-xs uppercase tracking-[0.24em] text-[#8A867D] shrink-0">
+        <p className="font-mono-label text-[var(--ws-text-muted)] shrink-0">
           {filteredProjects.length}{' '}
           {filteredProjects.length === 1 ? 'Story' : 'Stories'}
         </p>
       </div>
 
-      {/* Category Filter Bar with Animated Active Indicator */}
+      {/* Category Filter Segmented Track */}
       <nav
         aria-label="Portfolio Categories"
-        className="mt-8 mb-14 flex items-center gap-2 sm:gap-3 overflow-x-auto pb-2"
+        className="mt-8 mb-14 overflow-x-auto pb-2"
       >
-        {PORTFOLIO_CATEGORIES.map((category) => {
-          const isActive = category === activeCategory;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => handleCategoryChange(category)}
-              aria-pressed={isActive}
-              className={`relative shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer border ${
-                isActive
-                  ? 'text-[#FAF8F4] border-[#1C1D1B]'
-                  : 'bg-transparent text-[#5C5A54] border-[#E6E1D7] hover:border-[#1C1D1B] hover:text-[#1C1D1B]'
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId={
-                    prefersReducedMotion ? undefined : 'portfolioActiveCategory'
-                  }
-                  transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[#1C1D1B]"
-                />
-              )}
-              <span className="relative z-10">{category}</span>
-            </button>
-          );
-        })}
+        <div className="ws-track inline-flex items-center gap-1 p-1.5 rounded-[10px]">
+          {PORTFOLIO_CATEGORIES.map((category) => {
+            const isActive = category === activeCategory;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => handleCategoryChange(category)}
+                aria-pressed={isActive}
+                className={`relative shrink-0 min-h-[44px] px-4 rounded-[8px] text-xs font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[var(--ws-ink)]'
+                    : 'text-[var(--ws-text-muted)] hover:text-[var(--ws-ink)]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId={
+                      prefersReducedMotion ? undefined : 'portfolioActiveCap'
+                    }
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="ws-cap-raised absolute inset-0 rounded-[8px]"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  {isActive && <span className="ws-led-dot" aria-hidden="true" />}
+                  <span>{category}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {/* States & Gallery Grid */}
@@ -125,16 +132,16 @@ export default function PortfolioPage() {
 
       {status === 'ready' && filteredProjects.length === 0 && (
         <div className="py-20 text-center max-w-md mx-auto">
-          <p className="font-serif-editorial text-3xl text-[#1C1D1B]">
+          <p className="font-serif-editorial text-3xl text-[var(--ws-ink)]">
             No published stories in {activeCategory} yet.
           </p>
-          <p className="mt-3 text-sm text-[#5C5A54]">
+          <p className="mt-3 text-base text-[var(--ws-text-muted)]">
             Explore another category or add new projects directly from the studio CMS.
           </p>
           <button
             type="button"
             onClick={() => handleCategoryChange('All')}
-            className="mt-6 px-6 py-3 border border-[#1C1D1B] text-xs uppercase tracking-[0.2em] hover:bg-[#1C1D1B] hover:text-[#FAF8F4] transition-colors cursor-pointer"
+            className="mt-6 min-h-[44px] px-6 bg-[var(--ws-ink)] text-[var(--ws-paper-raised)] text-xs font-medium uppercase tracking-[0.16em] hover:bg-[var(--ws-text)] transition-colors cursor-pointer"
           >
             View All Categories
           </button>
@@ -142,25 +149,15 @@ export default function PortfolioPage() {
       )}
 
       {status === 'ready' && filteredProjects.length > 0 && (
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14"
-          >
-            {filteredProjects.map((project, idx) => (
-              <ImageCurtainReveal
-                key={project.slug}
-                delay={(idx % 3) * 0.06}
-              >
-                <ProjectCard project={project} aspectClass="aspect-[4/5]" />
-              </ImageCurtainReveal>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          {filteredProjects.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              aspectClass="aspect-[4/5]"
+            />
+          ))}
+        </div>
       )}
     </div>
   );

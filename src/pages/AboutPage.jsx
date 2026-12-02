@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import ImageCurtainReveal from '../components/ImageCurtainReveal';
 import OptimizedImage from '../components/OptimizedImage';
-import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { ErrorState } from '../components/StateFeedback';
 import { getAboutContent, getSiteSettings } from '../utils/contentLoader';
@@ -28,7 +26,6 @@ export default function AboutPage() {
   const validAbout = isPlainObject(about) ? about : null;
   const validSite = isPlainObject(site) ? site : {};
 
-  const eyebrow = toText(validAbout?.eyebrow);
   const heading = toText(validAbout?.heading);
   const photographerName = toText(validAbout?.photographerName);
   const role = toText(validAbout?.role);
@@ -95,56 +92,49 @@ export default function AboutPage() {
       {/* Editorial Intro Split */}
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-6 order-2 lg:order-1">
-            {eyebrow && (
-              <p className="text-[11px] uppercase tracking-[0.28em] text-[#8A867D]">
-                {eyebrow}
-              </p>
-            )}
+          <div className="lg:col-span-6 order-2 lg:order-1">
             {heading && (
-              <h1 className="mt-4 font-serif-editorial text-4xl sm:text-5xl lg:text-6xl text-[#1C1D1B] leading-[1.1]">
+              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl text-[var(--ws-ink)] leading-[1.08]">
                 {heading}
               </h1>
             )}
             {byline && (
-              <p className="mt-4 text-xs uppercase tracking-[0.22em] text-[#2F3E34]">
+              <p className="mt-5 font-mono-label text-[var(--ws-patina-ink)]">
                 {byline}
               </p>
             )}
             {introduction && (
-              <p className="mt-7 text-base text-[#5C5A54] font-light leading-relaxed">
+              <p className="mt-7 text-base text-[var(--ws-text-muted)] leading-relaxed max-w-[60ch]">
                 {introduction}
               </p>
             )}
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-3 px-7 py-3.5 bg-[#1C1D1B] text-[#FAF8F4] text-xs uppercase tracking-[0.22em] hover:bg-[#2F3E34] transition-colors"
+                className="inline-flex items-center min-h-[44px] gap-3 px-7 bg-[var(--ws-ink)] text-[var(--ws-paper-raised)] text-xs font-medium uppercase tracking-[0.16em] hover:bg-[var(--ws-text)] transition-colors"
               >
                 <span>View Portfolio</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 px-7 py-3.5 border border-[#1C1D1B] text-[#1C1D1B] text-xs uppercase tracking-[0.22em] hover:bg-[#1C1D1B] hover:text-[#FAF8F4] transition-colors"
+                className="inline-flex items-center min-h-[44px] gap-3 px-7 bg-[var(--ws-paper-raised)] border border-[var(--ws-edge)] text-[var(--ws-ink)] text-xs font-medium uppercase tracking-[0.16em] hover:border-[var(--ws-ink)] transition-colors"
               >
                 <span>Get in Touch</span>
               </Link>
             </div>
-          </Reveal>
+          </div>
 
           {portraitImage && (
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <ImageCurtainReveal delay={0.1}>
-                <OptimizedImage
-                  src={portraitImage}
-                  alt={portraitAlt}
-                  priority
-                  aspectClass="aspect-[4/5]"
-                  className="h-full w-full object-cover"
-                />
-              </ImageCurtainReveal>
+              <OptimizedImage
+                src={portraitImage}
+                alt={portraitAlt}
+                priority
+                aspectClass="aspect-[4/5]"
+                className="h-full w-full object-cover"
+              />
             </div>
           )}
         </div>
@@ -152,13 +142,9 @@ export default function AboutPage() {
 
       {/* Photography Style & Pillars */}
       {hasStyleSection && (
-        <section className="py-20 sm:py-28 bg-[#F4F0E8] border-y border-[#E6E1D7]">
+        <section className="py-20 sm:py-28 bg-[var(--ws-paper-deep)] border-y border-[var(--ws-rule)]">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <SectionHeading
-              eyebrow="Photography Style"
-              title={styleHeading}
-              description={styleBody}
-            />
+            <SectionHeading title={styleHeading} description={styleBody} />
 
             {pillars.length > 0 && (
               <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -166,25 +152,21 @@ export default function AboutPage() {
                   const pillarTitle = toText(pillar.title);
                   const pillarDetail = toText(pillar.detail);
                   return (
-                    <Reveal
+                    <div
                       key={`${pillarTitle || 'pillar'}-${idx}`}
-                      delay={idx * 0.08}
-                      className="pt-6 border-t border-[#D6CFC3]"
+                      className="pt-6 border-t border-[var(--ws-edge)]"
                     >
-                      <span className="text-[11px] uppercase tracking-[0.26em] text-[#8A867D]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
                       {pillarTitle && (
-                        <h3 className="mt-3 font-serif-editorial text-2xl text-[#1C1D1B]">
+                        <h3 className="font-serif-editorial text-2xl text-[var(--ws-ink)]">
                           {pillarTitle}
                         </h3>
                       )}
                       {pillarDetail && (
-                        <p className="mt-3 text-sm text-[#5C5A54] font-light leading-relaxed">
+                        <p className="mt-3 text-base text-[var(--ws-text-muted)] leading-relaxed">
                           {pillarDetail}
                         </p>
                       )}
-                    </Reveal>
+                    </div>
                   );
                 })}
               </div>
@@ -197,13 +179,9 @@ export default function AboutPage() {
       {hasExperienceSection && (
         <section className="py-20 sm:py-28 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <Reveal className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="Experience"
-                title={expHeading}
-                description={expBody}
-              />
-            </Reveal>
+            <div className="lg:col-span-5">
+              <SectionHeading title={expHeading} description={expBody} />
+            </div>
 
             {highlights.length > 0 && (
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -211,22 +189,21 @@ export default function AboutPage() {
                   const label = toText(item.label);
                   const value = toText(item.value);
                   return (
-                    <Reveal
+                    <div
                       key={`${label || 'highlight'}-${idx}`}
-                      delay={idx * 0.06}
-                      className="p-7 border border-[#E6E1D7] bg-white/50"
+                      className="p-7 border border-[var(--ws-rule)] bg-[var(--ws-paper-raised)]"
                     >
                       {label && (
-                        <p className="font-serif-editorial text-3xl sm:text-4xl text-[#1C1D1B]">
+                        <p className="font-serif-editorial text-3xl sm:text-4xl text-[var(--ws-ink)] tabular-nums-data">
                           {label}
                         </p>
                       )}
                       {value && (
-                        <p className="mt-2 text-sm text-[#5C5A54] font-light">
+                        <p className="mt-2 text-base text-[var(--ws-text-muted)]">
                           {value}
                         </p>
                       )}
-                    </Reveal>
+                    </div>
                   );
                 })}
               </div>
@@ -235,30 +212,31 @@ export default function AboutPage() {
         </section>
       )}
 
-      {/* Contact CTA */}
+      {/* Contact CTA (Neutral Paper-Deep Seam) */}
       {hasCtaSection && (
-        <section className="py-20 sm:py-28 bg-[#2F3E34] text-[#FAF8F4]">
-          <Reveal className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#D3CFC4]">
-              Begin a Conversation
-            </p>
+        <section className="py-20 sm:py-28 bg-[var(--ws-paper-deep)] border-t border-[var(--ws-rule)]">
+          <div className="mx-auto max-w-[62ch] px-5 sm:px-8 text-center">
+            <div
+              className="mx-auto mb-6 h-[2px] w-12 bg-[var(--ws-kinpaku)]"
+              aria-hidden="true"
+            />
             {ctaHeading && (
-              <h2 className="mt-3 font-serif-editorial text-3xl sm:text-5xl">
+              <h2 className="font-serif-editorial text-3xl sm:text-5xl text-[var(--ws-ink)]">
                 {ctaHeading}
               </h2>
             )}
             {ctaDescription && (
-              <p className="mt-4 text-sm sm:text-base text-[#E2DDD2] font-light leading-relaxed">
+              <p className="mt-4 text-base text-[var(--ws-text-muted)] leading-relaxed">
                 {ctaDescription}
               </p>
             )}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               {whatsappUrl && (
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#FAF8F4] text-[#1C1D1B] text-xs uppercase tracking-[0.22em] hover:bg-[#ECE7DD] transition-colors"
+                  className="inline-flex items-center min-h-[44px] gap-2.5 px-8 bg-[var(--ws-ink)] text-[var(--ws-paper-raised)] text-xs font-medium uppercase tracking-[0.16em] hover:bg-[var(--ws-text)] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Chat on WhatsApp</span>
@@ -266,12 +244,12 @@ export default function AboutPage() {
               )}
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2.5 px-8 py-4 border border-[#FAF8F4]/50 text-[#FAF8F4] text-xs uppercase tracking-[0.22em] hover:bg-[#FAF8F4]/10 transition-colors"
+                className="inline-flex items-center min-h-[44px] gap-2.5 px-7 bg-[var(--ws-paper-raised)] border border-[var(--ws-edge)] text-[var(--ws-ink)] text-xs font-medium uppercase tracking-[0.16em] hover:border-[var(--ws-ink)] transition-colors"
               >
                 <span>Contact Details</span>
               </Link>
             </div>
-          </Reveal>
+          </div>
         </section>
       )}
     </div>

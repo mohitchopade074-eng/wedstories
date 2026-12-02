@@ -7,7 +7,237 @@
     <title>WedStories Studio | Content Manager</title>
     <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      :root {
+        --ws-paper: oklch(97.8% 0 0);
+        --ws-paper-raised: oklch(99.5% 0 0);
+        --ws-paper-deep: oklch(94.5% 0 0);
+        --ws-ink: oklch(13% 0 0);
+        --ws-text: oklch(22% 0 0);
+        --ws-text-muted: oklch(43% 0 0);
+        --ws-rule: oklch(13% 0 0 / 0.12);
+        --ws-edge: oklch(13% 0 0 / 0.36);
+        --ws-kinpaku: oklch(84% 0.19 80.46);
+        --ws-patina-deep: oklch(44% 0.08 188);
+        --ws-vermilion: oklch(50% 0.16 30);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ws-paper);
+        color: var(--ws-text);
+        font-family: 'Albert Sans', system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .ws-admin-gate {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .ws-admin-panel {
+        width: 100%;
+        max-width: 420px;
+        background: var(--ws-paper-raised);
+        border: 1px solid var(--ws-rule);
+        padding: 36px 32px;
+      }
+
+      .ws-logo-frame {
+        display: inline-flex;
+        border: 1px solid var(--ws-rule);
+        background: var(--ws-paper-raised);
+        padding: 4px;
+      }
+
+      .ws-logo-frame img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .ws-gold-rule {
+        width: 36px;
+        height: 2px;
+        background: var(--ws-kinpaku);
+        margin: 20px 0 14px;
+      }
+
+      .ws-admin-title {
+        margin: 0;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 34px;
+        font-weight: 400;
+        line-height: 1.1;
+        color: var(--ws-ink);
+        letter-spacing: -0.02em;
+      }
+
+      .ws-admin-subtitle {
+        margin: 10px 0 0;
+        font-size: 15px;
+        color: var(--ws-text-muted);
+      }
+
+      .ws-field {
+        margin-top: 20px;
+      }
+
+      .ws-label {
+        display: block;
+        margin-bottom: 8px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ws-text);
+      }
+
+      .ws-input-wrap {
+        position: relative;
+      }
+
+      .ws-input {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        background: var(--ws-paper);
+        border: 1px solid var(--ws-edge);
+        color: var(--ws-ink);
+        font-family: inherit;
+        font-size: 16px;
+        border-radius: 0;
+      }
+
+      .ws-input:focus {
+        outline: 2px solid var(--ws-patina-deep);
+        outline-offset: 2px;
+      }
+
+      .ws-toggle-pass {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        min-height: 36px;
+        padding: 0 10px;
+        background: transparent;
+        border: 0;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ws-text-muted);
+        cursor: pointer;
+      }
+
+      .ws-submit {
+        margin-top: 24px;
+        width: 100%;
+        min-height: 48px;
+        background: var(--ws-ink);
+        color: var(--ws-paper-raised);
+        border: 0;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .ws-submit:hover {
+        background: var(--ws-text);
+      }
+
+      .ws-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .ws-error {
+        margin-top: 16px;
+        padding: 12px 14px;
+        background: var(--ws-paper-deep);
+        border: 1px solid var(--ws-vermilion);
+        color: var(--ws-vermilion);
+        font-size: 14px;
+      }
+
+      .ws-back-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 16px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ws-text-muted);
+        text-decoration: none;
+      }
+
+      .ws-back-link:hover {
+        color: var(--ws-ink);
+      }
+
+      .ws-session-bar {
+        position: fixed;
+        bottom: 14px;
+        right: 14px;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px 6px 14px;
+        background: var(--ws-paper-raised);
+        border: 1px solid var(--ws-rule);
+        box-shadow: 0 2px 8px oklch(13% 0 0 / 0.08);
+      }
+
+      .ws-session-bar.is-visible {
+        display: inline-flex;
+      }
+
+      .ws-session-user {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--ws-text-muted);
+      }
+
+      .ws-logout-btn {
+        min-height: 36px;
+        padding: 0 12px;
+        background: var(--ws-ink);
+        color: var(--ws-paper-raised);
+        border: 0;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
       /* Mobile-friendly adjustments for Decap CMS on iPhone / Android browsers */
       @media (max-width: 768px) {
         body {
@@ -46,6 +276,218 @@
     </style>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.6.2/dist/decap-cms.js"></script>
+    <main id="ws-admin-gate" class="ws-admin-gate">
+      <section class="ws-admin-panel" aria-labelledby="ws-admin-heading">
+        <div class="ws-logo-frame">
+          <img src="/images/logo.jpg" alt="WedStories" />
+        </div>
+        <div class="ws-gold-rule" aria-hidden="true"></div>
+        <h1 id="ws-admin-heading" class="ws-admin-title">Studio Sign In</h1>
+        <p id="ws-admin-subtitle" class="ws-admin-subtitle">
+          Checking your studio session...
+        </p>
+
+        <form id="ws-login-form" hidden novalidate>
+          <div class="ws-field">
+            <label for="ws-username" class="ws-label">Username</label>
+            <input
+              id="ws-username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+              class="ws-input"
+            />
+          </div>
+
+          <div class="ws-field">
+            <label for="ws-password" class="ws-label">Password</label>
+            <div class="ws-input-wrap">
+              <input
+                id="ws-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                class="ws-input"
+                style="padding-right: 68px;"
+              />
+              <button
+                type="button"
+                id="ws-toggle-pass"
+                class="ws-toggle-pass"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div id="ws-login-error" class="ws-error" role="alert" hidden></div>
+
+          <button type="submit" id="ws-login-submit" class="ws-submit">
+            Sign In to Studio
+          </button>
+        </form>
+
+        <a href="/" class="ws-back-link">← Back to Portfolio</a>
+      </section>
+    </main>
+
+    <div id="nc-root" hidden></div>
+
+    <div id="ws-session-bar" class="ws-session-bar" aria-live="polite">
+      <span id="ws-session-user" class="ws-session-user"></span>
+      <button type="button" id="ws-logout-btn" class="ws-logout-btn">
+        Sign Out
+      </button>
+    </div>
+
+    <script>
+      (function () {
+        var gate = document.getElementById('ws-admin-gate');
+        var subtitle = document.getElementById('ws-admin-subtitle');
+        var form = document.getElementById('ws-login-form');
+        var errorBox = document.getElementById('ws-login-error');
+        var submitBtn = document.getElementById('ws-login-submit');
+        var userInput = document.getElementById('ws-username');
+        var passInput = document.getElementById('ws-password');
+        var toggleBtn = document.getElementById('ws-toggle-pass');
+        var cmsRoot = document.getElementById('nc-root');
+        var sessionBar = document.getElementById('ws-session-bar');
+        var sessionUser = document.getElementById('ws-session-user');
+        var logoutBtn = document.getElementById('ws-logout-btn');
+        var cmsLoaded = false;
+
+        function showError(msg) {
+          errorBox.textContent = msg;
+          errorBox.hidden = false;
+        }
+
+        function clearError() {
+          errorBox.textContent = '';
+          errorBox.hidden = true;
+        }
+
+        function loadDecapCms(username) {
+          if (cmsLoaded) return;
+          cmsLoaded = true;
+          gate.style.display = 'none';
+          cmsRoot.hidden = false;
+          sessionUser.textContent = username || 'Studio';
+          sessionBar.classList.add('is-visible');
+
+          var primary = 'https://cdn.jsdelivr.net/npm/decap-cms@3.6.2/dist/decap-cms.js';
+          var fallback = 'https://unpkg.com/decap-cms@3.6.2/dist/decap-cms.js';
+
+          function appendScript(src, onErr) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.async = true;
+            if (onErr) s.onerror = onErr;
+            document.body.appendChild(s);
+          }
+
+          appendScript(primary, function () {
+            appendScript(fallback, function () {
+              cmsRoot.innerHTML =
+                '<div style="padding:48px;text-align:center;">' +
+                '<p style="color:#a3281b;font-weight:600;">Could not load Decap CMS from CDN.</p>' +
+                '<p style="font-size:14px;color:#555;">Please check your internet connection and refresh.</p>' +
+                '</div>';
+            });
+          });
+        }
+
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passInput.type === 'password';
+          passInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+          toggleBtn.setAttribute(
+            'aria-label',
+            isPassword ? 'Hide password' : 'Show password'
+          );
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          clearError();
+
+          var username = (userInput.value || '').trim();
+          var password = passInput.value || '';
+
+          if (!username || !password) {
+            showError('Enter both username and password.');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Verifying...';
+
+          fetch('/api/admin-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ username: username, password: password })
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                return { ok: res.ok, data: data };
+              });
+            })
+            .then(function (result) {
+              if (!result.ok || !result.data.authenticated) {
+                showError(
+                  (result.data && result.data.error) ||
+                    'Invalid username or password.'
+                );
+                return;
+              }
+              loadDecapCms(result.data.username);
+            })
+            .catch(function () {
+              showError('Unable to reach authentication server. Please try again.');
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Sign In to Studio';
+            });
+        });
+
+        logoutBtn.addEventListener('click', function () {
+          fetch('/api/admin-logout', {
+            method: 'POST',
+            credentials: 'same-origin'
+          }).finally(function () {
+            window.location.reload();
+          });
+        });
+
+        fetch('/api/admin-session', { credentials: 'same-origin' })
+          .then(function (res) {
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && data.authenticated) {
+              loadDecapCms(data.username);
+              return;
+            }
+            form.hidden = false;
+            if (data && data.configured === false) {
+              subtitle.textContent =
+                'Set ADMIN_USERNAME and ADMIN_PASSWORD in .env.local (local) or Vercel Environment Variables (live) to enable sign-in.';
+              showError('Studio admin credentials are not configured yet.');
+            } else {
+              subtitle.textContent =
+                'Enter your studio username and password to manage photography projects.';
+            }
+          })
+          .catch(function () {
+            form.hidden = false;
+            subtitle.textContent =
+              'Enter your studio username and password to manage photography projects.';
+          });
+      })();
+    </script>
   </body>
 </html>

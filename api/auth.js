@@ -1,15 +1,20 @@
 /**
  * Vercel Serverless Function: Decap CMS GitHub OAuth Initiation
- * Redirects the CMS admin popup to GitHub's OAuth authorization screen.
- *
- * Required Vercel Environment Variables:
- *   OAUTH_CLIENT_ID      - GitHub OAuth App Client ID
- *   OAUTH_CLIENT_SECRET  - GitHub OAuth App Client Secret (used in /api/callback)
- *   OAUTH_SCOPE          - Optional, defaults to "repo,user"
+ * Requires an authenticated Studio Admin session when ADMIN_USERNAME / ADMIN_PASSWORD
+ * are configured, then redirects to GitHub's OAuth authorization screen.
  */
 import crypto from 'node:crypto';
+import { getSessionFromRequest } from './_adminAuth.js';
 
 export default function handler(req, res) {
+  const session = getSessionFromRequest(req);
+  if (session.configured && !session.authenticated) {
+    res.status(401).json({
+      error: 'Studio admin sign-in is required before GitHub authorization.'
+    });
+    return;
+  }
+
   const clientId = process.env.OAUTH_CLIENT_ID;
 
   if (!clientId) {
