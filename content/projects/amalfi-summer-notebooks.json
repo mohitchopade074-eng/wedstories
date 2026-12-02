@@ -1,0 +1,26 @@
+{
+  "title": "Mediterranean Stillness — Coastal Journal",
+  "slug": "mediterranean-stillness-travel",
+  "category": "Travel",
+  "published": true,
+  "featured": true,
+  "date": "2025-10-15",
+  "location": "Amalfi Coast, Italy",
+  "description": "Personal travel notebooks photographed between destination weddings—sun-washed stone arches, sea breeze through sheer linen, and quiet late-afternoon horizons.",
+  "coverImage": "/uploads/travel-editorial.jpg",
+  "coverAlt": "Limestone terrace overlooking the Mediterranean sea with sheer linen curtains",
+  "gallery": [
+    {
+      "image": "/uploads/travel-editorial.jpg",
+      "alt": "Terrace arches opening onto the sea at golden hour",
+      "caption": "Late afternoon calm along the limestone coast.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/events-gala.jpg",
+      "alt": "Evening al fresco table beneath olive trees",
+      "caption": "Summer twilight supper overlooking the bay.",
+      "span": "standard"
+    }
+  ]
+}

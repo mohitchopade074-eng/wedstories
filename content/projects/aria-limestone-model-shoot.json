@@ -1,0 +1,26 @@
+{
+  "title": "Aria — Limestone Architecture Editorial",
+  "slug": "aria-limestone-model-shoot",
+  "category": "Model Shoot",
+  "published": true,
+  "featured": false,
+  "date": "2026-01-16",
+  "location": "Mumbai Fort",
+  "description": "A clean architectural model shoot pairing tailored neutral suiting with crisp afternoon shadows and poised editorial movement.",
+  "coverImage": "/uploads/model-shoot.jpg",
+  "coverAlt": "Model in tailored neutral beige blazer against textured limestone architecture",
+  "gallery": [
+    {
+      "image": "/uploads/model-shoot.jpg",
+      "alt": "Editorial full-length portrait against sunlit limestone wall",
+      "caption": "Tailored beige suiting sculpted by golden afternoon light.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/travel-editorial.jpg",
+      "alt": "Minimalist architectural stone archways",
+      "caption": "Architectural rhythm and soft neutral shadows.",
+      "span": "standard"
+    }
+  ]
+}

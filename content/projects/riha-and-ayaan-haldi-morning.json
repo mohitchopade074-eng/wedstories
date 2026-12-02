@@ -1,0 +1,26 @@
+{
+  "title": "Riha & Ayaan — Sunlit Marigold Haldi",
+  "slug": "riha-and-ayaan-haldi",
+  "category": "Haldi",
+  "published": true,
+  "featured": true,
+  "date": "2026-02-20",
+  "location": "Alibaug Courtyard",
+  "description": "An exuberant morning Haldi drenched in marigold petals, turmeric warmth, and spontaneous laughter beneath open courtyard skies.",
+  "coverImage": "/uploads/haldi-ceremony.jpg",
+  "coverAlt": "Riha and Ayaan smiling amidst marigold petals during their sunlit Haldi ceremony",
+  "gallery": [
+    {
+      "image": "/uploads/haldi-ceremony.jpg",
+      "alt": "Marigold shower and candid laughter during Haldi morning",
+      "caption": "Morning light, warm turmeric hues, and unscripted joy.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/wedding-ceremony.jpg",
+      "alt": "Quiet courtyard vows later in the celebration",
+      "caption": "Soft linen details carried into the ceremony.",
+      "span": "standard"
+    }
+  ]
+}

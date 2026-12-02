@@ -1,0 +1,26 @@
+{
+  "title": "Aarav — Studio Daylight Study",
+  "slug": "studio-daylight-portrait-study",
+  "category": "Portrait",
+  "published": true,
+  "featured": false,
+  "date": "2025-12-10",
+  "location": "Mumbai Studio",
+  "description": "A calm portrait series exploring natural window light, tactile linen textures, and unhurried presence on medium-format aesthetics.",
+  "coverImage": "/uploads/photographer-portrait.jpg",
+  "coverAlt": "Natural light studio portrait with vintage medium format camera",
+  "gallery": [
+    {
+      "image": "/uploads/photographer-portrait.jpg",
+      "alt": "Editorial studio portrait against warm plaster wall",
+      "caption": "Medium-format framing in soft north-facing studio daylight.",
+      "span": "standard"
+    },
+    {
+      "image": "/uploads/travel-editorial.jpg",
+      "alt": "Warm minimalist terrace light study",
+      "caption": "Architectural shadows and neutral plaster tones.",
+      "span": "standard"
+    }
+  ]
+}

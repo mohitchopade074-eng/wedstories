@@ -1,0 +1,26 @@
+{
+  "title": "Elena & Dev — Olive Grove Supper",
+  "slug": "elena-and-dev-olive-grove-supper",
+  "category": "Events",
+  "published": true,
+  "featured": true,
+  "date": "2026-01-08",
+  "location": "Lake Como, Italy",
+  "description": "An intimate twilight reception under centuries-old olive trees, illuminated solely by taper candles, crystal glassware, and heartfelt toasts.",
+  "coverImage": "/uploads/events-gala.jpg",
+  "coverAlt": "Candlelit reception table under olive trees with guests raising a toast",
+  "gallery": [
+    {
+      "image": "/uploads/events-gala.jpg",
+      "alt": "Guests raising champagne glasses at twilight gala table",
+      "caption": "Warm candlelight and spontaneous laughter at dusk.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/wedding-ceremony.jpg",
+      "alt": "Intimate ceremony vows before the evening supper",
+      "caption": "Quiet vows preceding the evening celebration.",
+      "span": "standard"
+    }
+  ]
+}

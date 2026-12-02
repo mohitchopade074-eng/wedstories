@@ -1,0 +1,333 @@
+# Decap CMS Configuration for WedStories Photography Portfolio
+# ---------------------------------------------------------------------------
+# IMPORTANT:
+# 1. Replace `repo` below with your GitHub username/repository, e.g.:
+#      repo: your-username/wedstories-portfolio
+# 2. Set `site_url` and `base_url` to your deployed Vercel or custom domain URL.
+# 3. Configure GitHub OAuth credentials (OAUTH_CLIENT_ID & OAUTH_CLIENT_SECRET)
+#    in Vercel Environment Variables so /api/auth and /api/callback work securely.
+# 4. For local development without GitHub auth, uncomment `local_backend: true`
+#    and run `npx decap-server` alongside `npm run dev`.
+# ---------------------------------------------------------------------------
+
+backend:
+  name: github
+  repo: harshalbhoiphotography/wedstories
+  branch: main
+  base_url: https://wedstories.vercel.app
+  auth_endpoint: api/auth
+
+# Automatically used only on localhost / 127.0.0.1 when running `npm run cms` (`npx decap-server`).
+# In production on Vercel, Decap CMS ignores local_backend and uses GitHub OAuth above.
+local_backend: true
+
+site_url: https://wedstories.vercel.app
+display_url: https://wedstories.vercel.app
+logo_url: /images/logo.jpg
+
+# Publish Mode:
+# "simple" commits directly to `main` (recommended for solo photographers on mobile).
+# Switch to "editorial_workflow" if you want draft/review PRs before publishing.
+publish_mode: simple
+
+# Media Storage:
+# Default stores optimized web images in public/uploads.
+# TIP: To avoid bloating your GitHub repository with large RAW/uncompressed photos,
+# compress photos to WebP/JPEG (< 500 KB, ~1600-2000px wide) before uploading,
+# OR enable an external media library below (Cloudinary / Uploadcare).
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+# Optional External Media Library (Cloudinary example):
+# media_library:
+#   name: cloudinary
+#   config:
+#     cloud_name: YOUR_CLOUDINARY_CLOUD_NAME
+#     api_key: YOUR_CLOUDINARY_API_KEY
+
+collections:
+  # -------------------------------------------------------------------------
+  # 1. Photography Projects (Portfolio & Project Details)
+  # -------------------------------------------------------------------------
+  - name: "projects"
+    label: "Photography Projects"
+    label_singular: "Project"
+    folder: "content/projects"
+    create: true
+    delete: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}} ({{date}})"
+    sortable_fields: ["date", "title", "category"]
+    fields:
+      - { label: "Project Title", name: "title", widget: "string", required: true }
+      - {
+          label: "URL Slug",
+          name: "slug",
+          widget: "string",
+          required: false,
+          hint: "Optional custom URL name (e.g. ananya-and-rohan-udaipur). Leave blank to generate from title."
+        }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options: ["Wedding", "Haldi", "Pre-Wedding", "Baby Shower", "Model Shoot", "Casual", "Portrait", "Fashion", "Events", "Travel"]
+        default: "Wedding"
+        required: true
+      - {
+          label: "Published",
+          name: "published",
+          widget: "boolean",
+          default: true,
+          hint: "Turn off to hide this project from the public website without deleting it."
+        }
+      - {
+          label: "Featured on Home Page",
+          name: "featured",
+          widget: "boolean",
+          default: false
+        }
+      - {
+          label: "Shoot Date",
+          name: "date",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          format: "YYYY-MM-DD",
+          required: true
+        }
+      - {
+          label: "Location",
+          name: "location",
+          widget: "string",
+          required: false,
+          hint: "e.g. Udaipur, Rajasthan"
+        }
+      - {
+          label: "Project Description",
+          name: "description",
+          widget: "text",
+          required: true
+        }
+      - {
+          label: "Cover Photograph",
+          name: "coverImage",
+          widget: "image",
+          required: true,
+          hint: "Recommended: Web-optimized JPEG or WebP (max 1800px, under 500 KB)."
+        }
+      - {
+          label: "Cover Photograph Alt Text",
+          name: "coverAlt",
+          widget: "string",
+          required: false,
+          hint: "Short description for accessibility and SEO."
+        }
+      - label: "Gallery Images"
+        name: "gallery"
+        widget: "list"
+        minimize_collapsed: false
+        summary: "{{fields.caption}}"
+        fields:
+          - { label: "Photograph", name: "image", widget: "image", required: true }
+          - { label: "Alt Text", name: "alt", widget: "string", required: false }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+          - {
+              label: "Layout Emphasis",
+              name: "span",
+              widget: "select",
+              options: ["standard", "wide"],
+              default: "standard",
+              required: false,
+              hint: "Choose 'wide' for panoramic spreads or hero frames."
+            }
+
+  # -------------------------------------------------------------------------
+  # 2. Editable Website Pages (Home & About)
+  # -------------------------------------------------------------------------
+  - name: "pages"
+    label: "Website Pages"
+    files:
+      - label: "Home Page"
+        name: "home"
+        file: "content/pages/home.json"
+        fields:
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow Label", name: "eyebrow", widget: "string" }
+              - { label: "Main Headline", name: "headline", widget: "string" }
+              - { label: "Subheadline", name: "subheadline", widget: "text" }
+              - { label: "Hero Background Photograph", name: "backgroundImage", widget: "image" }
+              - { label: "Hero Image Alt Text", name: "backgroundAlt", widget: "string" }
+              - { label: "Primary Button Label", name: "ctaLabel", widget: "string" }
+          - label: "Photographer Introduction"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Section Label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Narrative", name: "body", widget: "text" }
+              - { label: "Signature / Attribution", name: "signature", widget: "string" }
+          - label: "Featured Projects Section"
+            name: "featuredSection"
+            widget: "object"
+            fields:
+              - { label: "Section Label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Category Showcase Sections (Wedding, Haldi, Baby Shower, Model Shoot, Casual)"
+            name: "categorySections"
+            widget: "list"
+            fields:
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options: ["Wedding", "Haldi", "Pre-Wedding", "Baby Shower", "Model Shoot", "Casual", "Portrait", "Fashion", "Events", "Travel"]
+              - { label: "Eyebrow Label", name: "eyebrow", widget: "string" }
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - { label: "Editorial Description", name: "description", widget: "text" }
+              - { label: "Fallback Cover Photograph", name: "fallbackImage", widget: "image", required: false }
+          - label: "Selected Work Gallery Section"
+            name: "selectedWork"
+            widget: "object"
+            fields:
+              - { label: "Section Label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "About Preview Section"
+            name: "aboutPreview"
+            widget: "object"
+            fields:
+              - { label: "Section Label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Summary", name: "body", widget: "text" }
+              - { label: "Portrait Photograph", name: "image", widget: "image" }
+              - { label: "Portrait Alt Text", name: "imageAlt", widget: "string" }
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "list"
+            fields:
+              - { label: "Quote", name: "quote", widget: "text" }
+              - { label: "Client Name", name: "clientName", widget: "string" }
+              - { label: "Session / Event Type", name: "eventType", widget: "string" }
+              - { label: "Location", name: "location", widget: "string", required: false }
+          - label: "Contact Call to Action"
+            name: "contactCta"
+            widget: "object"
+            fields:
+              - { label: "Section Label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Button Label", name: "buttonLabel", widget: "string" }
+
+      - label: "About Page"
+        name: "about"
+        file: "content/pages/about.json"
+        fields:
+          - { label: "Page Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Photographer Name", name: "photographerName", widget: "string" }
+          - { label: "Role / Title", name: "role", widget: "string" }
+          - { label: "Personal Photograph", name: "portraitImage", widget: "image" }
+          - { label: "Portrait Alt Text", name: "portraitAlt", widget: "string" }
+          - { label: "Introduction", name: "introduction", widget: "text" }
+          - label: "Photography Style"
+            name: "style"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "body", widget: "text" }
+              - label: "Pillars"
+                name: "pillars"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Detail", name: "detail", widget: "text" }
+          - label: "Experience"
+            name: "experience"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Summary", name: "body", widget: "text" }
+              - label: "Highlights"
+                name: "highlights"
+                widget: "list"
+                fields:
+                  - { label: "Metric / Year", name: "label", widget: "string" }
+                  - { label: "Value", name: "value", widget: "string" }
+          - label: "Contact CTA"
+            name: "contactCta"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  # -------------------------------------------------------------------------
+  # 3. Studio Settings, Contact Details & External Media Storage
+  # -------------------------------------------------------------------------
+  - name: "settings"
+    label: "Studio Settings & Contact"
+    files:
+      - label: "Site & Contact Configuration"
+        name: "site"
+        file: "content/settings/site.json"
+        fields:
+          - { label: "Brand Name", name: "brandName", widget: "string" }
+          - { label: "Brand Tagline", name: "tagline", widget: "string" }
+          - { label: "Footer Note", name: "footerNote", widget: "text" }
+          - label: "Contact Details"
+            name: "contact"
+            widget: "object"
+            fields:
+              - {
+                  label: "WhatsApp Number (Country Code + Digits Only)",
+                  name: "whatsappNumber",
+                  widget: "string",
+                  hint: "Example: 919876543210 (no + sign or spaces)"
+                }
+              - {
+                  label: "Default WhatsApp Enquiry Message",
+                  name: "whatsappDefaultMessage",
+                  widget: "text"
+                }
+              - { label: "Instagram Handle", name: "instagramHandle", widget: "string" }
+              - { label: "Instagram Profile URL", name: "instagramUrl", widget: "string" }
+              - { label: "Contact Email", name: "email", widget: "string" }
+              - { label: "Display Phone Number", name: "phoneDisplay", widget: "string", required: false }
+              - { label: "Studio Location", name: "location", widget: "string", required: false }
+              - { label: "Availability Note", name: "availabilityNote", widget: "string", required: false }
+          - label: "Image Storage & Optimization"
+            name: "media"
+            widget: "object"
+            fields:
+              - {
+                  label: "Storage Provider",
+                  name: "provider",
+                  widget: "select",
+                  options: ["local", "cloudinary", "custom"],
+                  default: "local"
+                }
+              - {
+                  label: "External CDN Base URL (Optional)",
+                  name: "cdnBaseUrl",
+                  widget: "string",
+                  required: false,
+                  hint: "Leave blank for local /uploads. If using an external CDN (e.g. https://res.cloudinary.com/demo/image/upload), relative upload paths will resolve against it."
+                }
+              - {
+                  label: "Cloudinary Transform Params (Optional)",
+                  name: "cloudinaryTransform",
+                  widget: "string",
+                  required: false,
+                  default: "f_auto,q_auto"
+                }
+          - label: "SEO Defaults"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Site URL", name: "siteUrl", widget: "string" }
+              - { label: "Default Meta Title", name: "defaultTitle", widget: "string" }
+              - { label: "Default Meta Description", name: "defaultDescription", widget: "text" }

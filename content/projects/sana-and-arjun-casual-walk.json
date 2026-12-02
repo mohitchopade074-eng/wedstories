@@ -1,0 +1,26 @@
+{
+  "title": "Sana & Arjun — Barefoot Golden Hour",
+  "slug": "sana-and-arjun-casual-shoot",
+  "category": "Casual",
+  "published": true,
+  "featured": false,
+  "date": "2026-02-05",
+  "location": "Lonavala Hills",
+  "description": "An unposed, effortless casual lifestyle session—barefoot walks, soft linen, and real laughter just before sunset.",
+  "coverImage": "/uploads/casual-lifestyle.jpg",
+  "coverAlt": "Couple walking barefoot and laughing along a sunlit stone pathway",
+  "gallery": [
+    {
+      "image": "/uploads/casual-lifestyle.jpg",
+      "alt": "Candid couple walking together at golden hour",
+      "caption": "Unscripted warmth in relaxed oatmeal linen.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/photographer-portrait.jpg",
+      "alt": "Natural daylight portrait study",
+      "caption": "Quiet moments in soft twilight.",
+      "span": "standard"
+    }
+  ]
+}

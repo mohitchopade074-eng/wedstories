@@ -1,0 +1,53 @@
+{
+  "eyebrow": "About WedStories",
+  "heading": "Preserving quiet beauty, genuine emotion, and heirloom memories.",
+  "photographerName": "Aarav Mehta",
+  "role": "Founder & Principal Photographer",
+  "portraitImage": "/uploads/photographer-portrait.jpg",
+  "portraitAlt": "Portrait of photographer holding a medium-format film camera in natural studio light",
+  "introduction": "WedStories was founded with a singular intention: to create wedding albums and editorial portraits that resist passing trends. Drawing inspiration from classic medium-format film, architectural light, and magazine portraiture, we document celebrations with calm presence and deep care.",
+  "style": {
+    "heading": "Unobtrusive observation meets editorial craft.",
+    "body": "We believe the most unforgettable photographs are born when you feel completely at ease. Our direction is gentle and minimal, leaving room for real laughter, quiet breaths, and unscripted tenderness.",
+    "pillars": [
+      {
+        "title": "Natural Light & Film Tones",
+        "detail": "True-to-life skin tones, soft highlights, and timeless neutral warmth inspired by analog Kodak Portra film."
+      },
+      {
+        "title": "Documentary Honesty",
+        "detail": "Quietly anticipating emotional moments without interrupting the natural rhythm of your family and guests."
+      },
+      {
+        "title": "Heirloom Curation",
+        "detail": "Every project is sequenced like a print magazine, culminating in archival linen-bound wedding albums."
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Over a decade of intimate celebrations and destination stories.",
+    "body": "From heritage palaces in Rajasthan to sun-drenched Mediterranean terraces and editorial studio sessions, our work has taken us across continents while staying rooted in personal connection.",
+    "highlights": [
+      {
+        "label": "9+ Years",
+        "value": "Documenting weddings, portraits, and luxury celebrations"
+      },
+      {
+        "label": "140+ Stories",
+        "value": "Multi-day weddings, pre-weddings, and editorial commissions"
+      },
+      {
+        "label": "18 Cities",
+        "value": "Across India, Europe, and the Mediterranean"
+      },
+      {
+        "label": "Limited",
+        "value": "20 weddings accepted per year to ensure bespoke care"
+      }
+    ]
+  },
+  "contactCta": {
+    "heading": "Let’s create something timeless together.",
+    "description": "Reach out directly on WhatsApp, Instagram, or email to check date availability and receive our bespoke collections guide."
+  }
+}

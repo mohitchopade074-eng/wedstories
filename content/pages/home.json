@@ -1,0 +1,96 @@
+{
+  "hero": {
+    "eyebrow": "Fine Art Wedding & Editorial Studio",
+    "headline": "Timeless Stories, Told in Natural Light",
+    "subheadline": "Heirloom wedding albums, vibrant Haldi mornings, intimate baby showers, editorial model shoots, and effortless casual frames.",
+    "backgroundImage": "/uploads/hero-wedding.jpg",
+    "backgroundAlt": "Bride and groom walking hand in hand across a sunlit limestone palace courtyard",
+    "ctaLabel": "Explore Portfolio"
+  },
+  "intro": {
+    "eyebrow": "The Philosophy",
+    "heading": "Photographs meant to feel as true thirty years from now as they did in the moment.",
+    "body": "We approach every celebration with the calm patience of editorial filmmaking and the intimacy of a family heirloom. Rather than staging perfection, we observe fleeting gestures, warm afternoon light, and the quiet emotion between people who love deeply.",
+    "signature": "WedStories Studio"
+  },
+  "categorySections": [
+    {
+      "category": "Wedding",
+      "eyebrow": "Signature Collection",
+      "heading": "Wedding Stories",
+      "description": "Multi-day celebrations, sacred vows, and heartfelt family traditions captured with timeless editorial grace and true-to-life film warmth.",
+      "fallbackImage": "/uploads/hero-wedding.jpg"
+    },
+    {
+      "category": "Haldi",
+      "eyebrow": "Morning Rituals",
+      "heading": "Haldi & Sangeet Joy",
+      "description": "Sunlit marigold showers, turmeric hues, and unscripted laughter documented with vibrant energy and natural documentary honesty.",
+      "fallbackImage": "/uploads/haldi-ceremony.jpg"
+    },
+    {
+      "category": "Baby Shower",
+      "eyebrow": "New Beginnings",
+      "heading": "Baby Showers & Maternity",
+      "description": "Gentle, luminous celebrations of motherhood and growing families—preserved with warmth, tenderness, and soft natural light.",
+      "fallbackImage": "/uploads/baby-shower.jpg"
+    },
+    {
+      "category": "Model Shoot",
+      "eyebrow": "Editorial Lookbooks",
+      "heading": "Model & Fashion Shoots",
+      "description": "Minimalist portfolio sessions, designer lookbooks, and architectural portraiture crafted with refined editorial direction.",
+      "fallbackImage": "/uploads/model-shoot.jpg"
+    },
+    {
+      "category": "Casual",
+      "eyebrow": "Unscripted Life",
+      "heading": "Casual & Couple Sessions",
+      "description": "Relaxed golden-hour walks, coffee mornings, and effortless candid frames that celebrate who you are together without poses.",
+      "fallbackImage": "/uploads/casual-lifestyle.jpg"
+    }
+  ],
+  "featuredSection": {
+    "eyebrow": "Featured Commissions",
+    "heading": "Selected Stories",
+    "description": "A curated collection of weddings, intimate rituals, and editorial journals."
+  },
+  "selectedWork": {
+    "eyebrow": "Editorial Gallery",
+    "heading": "Quiet Frames & Fleeting Light",
+    "description": "Individual moments drawn from recent weddings, Haldi mornings, model editorials, and casual sessions."
+  },
+  "aboutPreview": {
+    "eyebrow": "Behind the Lens",
+    "heading": "An editorial eye shaped by film, architecture, and human warmth.",
+    "body": "Led by a devotion to natural light and unhurried storytelling, WedStories partners with a select number of couples and creative collaborators each year. Every frame is thoughtfully composed to become part of a lasting wedding album.",
+    "image": "/uploads/photographer-portrait.jpg",
+    "imageAlt": "Lead photographer holding a vintage medium-format film camera in a sunlit studio"
+  },
+  "testimonials": [
+    {
+      "quote": "Every photograph feels like a quiet scene from a film. Looking through our wedding album brings back the exact warmth of the courtyard breeze and the laughter at dinner.",
+      "clientName": "Ananya & Rohan",
+      "eventType": "Three-Day Palace Wedding",
+      "location": "Udaipur"
+    },
+    {
+      "quote": "From the marigold madness of our Haldi to our quiet morning vows, nothing ever felt forced or rushed—every meaningful glance was preserved with extraordinary grace.",
+      "clientName": "Riha & Ayaan",
+      "eventType": "Haldi & Wedding Story",
+      "location": "Alibaug"
+    },
+    {
+      "quote": "A rare balance of editorial restraint and deep warmth. Our baby shower gallery and portraits still leave our entire family smiling.",
+      "clientName": "Kavya & Siddharth",
+      "eventType": "Garden Baby Shower",
+      "location": "Pune"
+    }
+  ],
+  "contactCta": {
+    "eyebrow": "2026 & 2027 Commissions",
+    "heading": "Tell us about the celebration you are planning.",
+    "description": "Whether it is a grand wedding, a joyful Haldi, a baby shower, a model portfolio, or a casual golden-hour shoot, we would love to hear from you.",
+    "buttonLabel": "Enquire on WhatsApp"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "brandName": "WedStories",
+  "tagline": "Wedding Albums & Editorial Photography",
+  "footerNote": "Crafting heirloom wedding albums, intimate portraits, and quiet editorial stories across India and destination celebrations worldwide.",
+  "contact": {
+    "whatsappNumber": "917972384042",
+    "whatsappDefaultMessage": "Hello WedStories, I would love to enquire about photography availability and collections.",
+    "instagramHandle": "@harshal_bhoi_photography",
+    "instagramUrl": "https://www.instagram.com/harshal_bhoi_photography/",
+    "email": "hello@wedstories.studio",
+    "phoneDisplay": "+91 79723 84042",
+    "location": "Udaipur & Mumbai · Available Worldwide",
+    "availabilityNote": "Now accepting intimate weddings, pre-wedding editorials, and destination commissions for 2026–2027."
+  },
+  "media": {
+    "provider": "local",
+    "cdnBaseUrl": "",
+    "cloudinaryTransform": "f_auto,q_auto"
+  },
+  "seo": {
+    "siteUrl": "https://wedstories.vercel.app",
+    "defaultTitle": "WedStories | Fine Art Wedding & Editorial Photography",
+    "defaultDescription": "WedStories is a luxury wedding and editorial photography studio capturing timeless love stories, intimate portraits, fashion, and destination celebrations."
+  }
+}

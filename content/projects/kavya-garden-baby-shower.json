@@ -1,0 +1,26 @@
+{
+  "title": "Kavya — Garden Baby Shower",
+  "slug": "kavya-garden-baby-shower",
+  "category": "Baby Shower",
+  "published": true,
+  "featured": false,
+  "date": "2026-01-30",
+  "location": "Pune Botanical Pavilion",
+  "description": "A serene afternoon baby shower celebrated among white florals, flowing linen drapery, and tender family blessings.",
+  "coverImage": "/uploads/baby-shower.jpg",
+  "coverAlt": "Expectant mother smiling softly inside a sunlit garden pavilion",
+  "gallery": [
+    {
+      "image": "/uploads/baby-shower.jpg",
+      "alt": "Maternity portrait amidst soft floral garden decor",
+      "caption": "Gentle afternoon warmth in the linen-draped pavilion.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/events-gala.jpg",
+      "alt": "Intimate family celebration table in the garden",
+      "caption": "Celebration table prepared for close family and friends.",
+      "span": "standard"
+    }
+  ]
+}

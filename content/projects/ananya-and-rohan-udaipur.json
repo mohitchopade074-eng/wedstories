@@ -1,0 +1,32 @@
+{
+  "title": "Ananya & Rohan — Courtyard Vows",
+  "slug": "ananya-and-rohan-udaipur",
+  "category": "Wedding",
+  "published": true,
+  "featured": true,
+  "date": "2026-02-14",
+  "location": "Udaipur, Rajasthan",
+  "description": "An intimate morning wedding set inside a sunlit limestone palace courtyard. Ivory silk, soft floral drapery, and quiet vows beneath golden Rajasthan light, followed by a candlelit dinner under olive trees.",
+  "coverImage": "/uploads/hero-wedding.jpg",
+  "coverAlt": "Ananya and Rohan walking hand in hand across the sunlit limestone courtyard",
+  "gallery": [
+    {
+      "image": "/uploads/wedding-ceremony.jpg",
+      "alt": "Couple exchanging vows under an ivory floral arch",
+      "caption": "Morning vows beneath delicate ivory florals and soft courtyard light.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/events-gala.jpg",
+      "alt": "Candlelit reception dinner under olive trees",
+      "caption": "Twilight champagne toast along the linen-draped reception table.",
+      "span": "standard"
+    },
+    {
+      "image": "/uploads/hero-wedding.jpg",
+      "alt": "Bride and groom portrait walk after the ceremony",
+      "caption": "A quiet walk through the heritage colonnade just before dusk.",
+      "span": "standard"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Meera & Kabir — Golden Hour Prelude",
+  "slug": "meera-and-kabir-jaipur",
+  "category": "Pre-Wedding",
+  "published": true,
+  "featured": true,
+  "date": "2026-01-22",
+  "location": "Jaipur, India",
+  "description": "A relaxed pre-wedding afternoon wandering quiet stone archways and sunlit terraces before the festivities began. Shot with gentle movement and warm natural tones.",
+  "coverImage": "/uploads/wedding-ceremony.jpg",
+  "coverAlt": "Meera and Kabir sharing an intimate moment in soft morning light",
+  "gallery": [
+    {
+      "image": "/uploads/hero-wedding.jpg",
+      "alt": "Couple strolling through sunlit limestone arches",
+      "caption": "Soft afternoon light across the sandstone courtyard.",
+      "span": "wide"
+    },
+    {
+      "image": "/uploads/travel-editorial.jpg",
+      "alt": "Sunlit terrace overlooking the calm horizon",
+      "caption": "Quiet architectural stillness between frames.",
+      "span": "standard"
+    }
+  ]
+}
